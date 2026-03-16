@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUDGET Tracker</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="description" content="Track your income and expenses on the go!">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>💰 BUDGET Tracker</h1>
+            <p class="description">Track your income and expenses on the go!</p>
+        </header>
+
+        <!-- Balance Card -->
+        <div class="balance-card">
+            <h2>Total Balance</h2>
+            <div class="balance">$<span id="balance">0.00</span></div>
+        </div>
+
+        <!-- Add Transaction Form -->
+        <div class="form-container">
+            <h3>Add Transaction</h3>
+            <form id="transactionForm">
+                <div class="input-group">
+                    <input type="text" id="description" placeholder="Description" required>
+                </div>
+                <div class="input-group">
+                    <input type="number" id="amount" placeholder="Amount" step="0.01" required>
+                </div>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="type" value="income" checked> 
+                        <span class="radio-label income">Income</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="type" value="expense"> 
+                        <span class="radio-label expense">Expense</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Transaction</button>
+            </form>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-section">
+            <div class="section-header">
+                <h3>Transaction History</h3>
+                <button id="clearBtn" class="btn btn-secondary">Clear All</button>
+            </div>
+            <div id="historyList" class="history-list">
+                <p class="empty-state">No transactions yet. Add one above!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Install Prompt (Hidden) -->
+    <div id="installPrompt" class="install-prompt">
+        <button id="installBtn" class="btn btn-primary">📱 Install Budget Tracker</button>
+        <p>Install this app to use offline and add to your home screen!</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
